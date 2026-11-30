@@ -6,8 +6,8 @@ import { route } from '../../i18n/routes';
 const lang = 'en';
 ---
 <PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description="Write to the publisher of Prix PAC: report an outdated grant scale, a wrong energy price, a question on the calculation method, or embed the heat pump calculator." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold md:text-4xl">Contact</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Contact</h1>
     <p>One address, read every week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. There is no phone line and we call nobody back: this site sells nothing, passes no request to any installer and makes no quotes.</p>
     <h2>Report an error</h2>
     <p>For a scale (MaPrimeRénov’, income ceilings, CEE sheet, Coup de pouce), attach the official text or page that contradicts it, with its date. For an energy price, give the source and the period. For a calculation, paste the calculator’s share link: it carries your choices, nothing else. The procedure is set out in the <a href={route('editorial', lang)}>editorial policy</a>.</p>

@@ -40,11 +40,13 @@ const cible = page.miniHref ?? 'home';
 const miniHref = ROUTES.some((r) => r.id === cible) && cible !== page.id ? route(cible, lang) : undefined;
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]}>
-  <article>
+  <Fragment slot="bandeau">
     <header class="mb-4">
       <h1 class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
       <p class="mt-2 text-base text-navy-700 sm:text-lg">{x.intro}</p>
     </header>
+  </Fragment>
+  <article>
     {page.tool ? (
       <>
         <Clamp text={resume} lang={lang} id={`clamp-${page.id}`} class="mb-3" />

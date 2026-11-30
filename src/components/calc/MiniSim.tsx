@@ -19,12 +19,14 @@ export default function MiniSim({ kind: k, lang = 'en', href, spacing = 'my-8' }
   const spec = getSpec(kind, lang);
   const [v, setV] = useState<Record<string, number>>(() => Object.fromEntries(spec.inputs.map((i) => [i.id, i.id === 'd' && dep ? depIndex(dep) : i.def])));
   const out = useMemo(() => spec.run(v), [v, spec]);
+  const large = spec.inputs.length !== 2;
   const set = (id: string) => (x: number) => setV((o) => ({ ...o, [id]: x }));
   return (
     <div data-chrome data-mini={kind} className={`not-prose rechner-mini ${spacing} rounded-xl border border-accent-200 bg-white p-4 shadow-sm sm:p-5`}>
       <p className="text-base font-semibold text-navy-900">{spec.title}</p>
-      <div className="mt-3 grid gap-5 sm:grid-cols-2">
-        <form className="space-y-3" onSubmit={(e) => e.preventDefault()}>
+      {/* Un seul champ, ou trois et plus : champs sur deux colonnes et résultat dessous, sinon une colonne laisse un grand vide à côté de l’autre (check-rendu, 2026-11-30). */}
+      <div className={`mt-3 grid gap-5 ${large ? '' : 'sm:grid-cols-2'}`}>
+        <form className={large ? 'grid gap-x-4 gap-y-3 sm:grid-cols-2' : 'space-y-3'} onSubmit={(e) => e.preventDefault()}>
           {spec.inputs.map((i) => i.options
             ? <SelectField key={i.id} id={`m-${kind}-${i.id}`} label={i.label} value={String(v[i.id])} onChange={(x) => set(i.id)(Number(x))} options={i.options} />
             : <NumberField key={i.id} id={`m-${kind}-${i.id}`} label={i.label} value={v[i.id]} onChange={set(i.id)} unit={i.unit} max={i.max} decimals={i.decimals} lang={lang} />)}

@@ -476,8 +476,8 @@
     "eurostatGaz": {
       "url": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table",
       "label": {
-        "fr": "Eurostat nrg_pc_202 : prix du gaz pour les ménages, France, toutes taxes comprises",
-        "en": "Eurostat nrg_pc_202: gas prices for household consumers, France, all taxes included"
+        "fr": "Eurostat : prix du gaz pour les ménages, France, toutes taxes comprises",
+        "en": "Eurostat: gas prices for household consumers, France, all taxes included"
       },
       "lu_le": "2026-10-22"
     },

@@ -29,7 +29,7 @@ const exC = M.cee({ type: 'air_eau', logement: 'maison', surface: 100, zone: 'H1
 const E = P.ecretement.reste_a_charge_min;
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: fr ? 'Accueil' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
   {fr ? (
   <div class="prose prose-slate max-w-none">
     <p>Le simulateur enchaîne six calculs : le climat de votre département, la chaleur dont votre logement a besoin, ce que cette chaleur coûte aujourd’hui et avec une pompe à chaleur, le prix de l’installation, les aides et ce qui reste à payer. Chaque paramètre est écrit une seule fois, dans <code>src/data/params-2026.json</code>, avec sa source ; les pages citent les chiffres que calcule le moteur et changent avec eux. Trois paramètres seulement ne viennent pas d’un texte officiel ou d’une mesure publique : le coefficient d’isolation G, la hauteur sous plafond et le prix de la pompe à chaleur sans devis. Ils sont marqués « estimation » ci-dessous, avec leur méthode et leur origine, et chacun se remplace par votre propre donnée dans le volet « Affiner » (consommation réelle, devis).</p>

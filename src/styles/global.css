@@ -38,6 +38,9 @@ h1, h2, h3, h4 { hyphens: auto; overflow-wrap: break-word; }
   main :not(.overflow-x-auto) > table { display: block; }
   .tableau-defile { box-shadow: inset -14px 0 12px -12px rgb(0 0 0 / .3); }
   .tableau-defile.fin { box-shadow: none; }
+  [data-indice-defilement]::before { content: attr(data-indice-defilement); display: block; position: sticky; left: 0; width: max-content; margin-bottom: .15rem; font-size: .8rem; line-height: 1.25; color: #475569; }
+  /* l'indice prend la place de la marge haute : il reste collé à son tableau (rythme ≤ 48 px, check-layout) */
+  main table[data-indice-defilement], main .overflow-x-auto[data-indice-defilement] { margin-top: .75rem; }
 }
 
 /* Aide d'un champ (RECETTE §10.3) : dans une rangée à deux champs, si le voisin de droite n'a pas
@@ -85,20 +88,26 @@ header nav[aria-label] .nav-dropdown-panel { background: #FFFFFF !important; }
 #mobile-menu { background: #FFFFFF !important; }
 #mobile-menu, #mobile-menu a, #mobile-menu span, #mobile-menu button { color: #0F172A !important; }
 header nav[aria-label] img { background: #FFFFFF; border-radius: 7px; padding: 2px; }
-main > div.max-w-6xl > header:has(h1) { background: #002395 !important; box-shadow: 0 0 0 100vmax #002395; clip-path: inset(0 -100vmax); padding-top: 1.1rem !important; padding-bottom: 1.4rem !important; margin-bottom: 0 !important; border: 0 !important; }
-:is(main > div.max-w-6xl > header:has(h1)), :is(main > div.max-w-6xl > header:has(h1)) :not(svg, svg *) { color: #FFFFFF !important; border-color: rgba(255,255,255,.35) !important; }
-:is(main > div.max-w-6xl > header:has(h1)) a { text-decoration: underline; text-decoration-color: #E1000F; text-decoration-thickness: 2px; text-underline-offset: 3px; }
-:is(main > div.max-w-6xl > header:has(h1)) h1 { letter-spacing: -0.02em; }
-:is(main > div.max-w-6xl > header:has(h1)) :is(a,li,div,span)[class*="bg-"]:not(h1) { background: rgba(255,255,255,.12) !important; }
-:is(main > div.max-w-6xl > header:has(h1)) :is(a,button)[class*="bg-"] { background: #E1000F !important; color: #FFFFFF !important; border-color: #E1000F !important; text-decoration: none; }
+/* Bandeau unique (recette du 2026-11-28) : fil d'Ariane, titre et chapeau dans un seul conteneur peint, sur toutes les pages. */
+[data-bandeau] { background: #002395; padding-bottom: 1rem; }
+[data-bandeau] header { margin-bottom: 0 !important; padding-top: .5rem; border: 0 !important; }
+[data-bandeau], [data-bandeau] :not(svg, svg *) { color: #FFFFFF !important; border-color: rgba(255,255,255,.35) !important; }
+[data-bandeau] a { text-decoration: underline; text-decoration-color: #E1000F; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+[data-bandeau] h1 { letter-spacing: -0.02em; }
+[data-bandeau] :is(a,li,div,span)[class*="bg-"]:not(h1) { background: rgba(255,255,255,.12) !important; }
+[data-bandeau] :is(a,button)[class*="bg-"] { background: #E1000F !important; color: #FFFFFF !important; border-color: #E1000F !important; text-decoration: none; }
+/* panneaux du menu : plus précis que la règle blanche de la barre du haut (sinon blanc sur blanc) */
+header nav[aria-label] > div:first-child .nav-dropdown-panel :is(a, span, p, div) { color: #0F172A !important; }
 main astro-island > div[class*="rounded"]:first-child { background: #FFFFFF !important; border-top: 6px solid #E1000F !important; }
 main > div.max-w-6xl > :is(section,div.prose,div.clamp):nth-of-type(odd) { background: #E0E5F2; box-shadow: 0 0 0 100vmax #E0E5F2; clip-path: inset(0 -100vmax); padding-top: 1.2rem; padding-bottom: 1.2rem; }
+/* section colorée en tête de page : collée au bandeau, sans ruban blanc entre les deux */
+main > [data-bandeau] + div.max-w-6xl:has(> :is(section,div.prose,div.clamp):first-child) { padding-top: 0 !important; }
 main h2:not(footer h2) { color: #002395 !important; text-decoration: none; border-bottom: 5px solid #E1000F; padding-bottom: .3rem; width: fit-content; }
 main h3 { color: #002395; }
 main :is([class*="text-navy-400"], [class*="text-navy-500"]) { color: #3B4A5E !important; }
 main :is(button[type="submit"], :is(a,button):is([class~="bg-accent-500"],[class~="bg-accent-600"],[class~="bg-accent-700"],[class~="bg-navy-900"])) { background: #E1000F !important; color: #FFFFFF !important; border-color: #E1000F !important; }
 main :is(button[type="submit"], :is(a,button):is([class~="bg-accent-500"],[class~="bg-accent-600"],[class~="bg-accent-700"])):hover { background: #E1000F !important; }
-main :is(.prose a, p > a, li > a):not([class*="bg-"], footer *, [class*="bg-navy-8"] *, [class*="bg-navy-9"] *, [class*="bg-accent-8"] *, [class*="bg-accent-9"] *) { color: #002395; text-decoration: underline; text-decoration-color: #E1000F; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+main :is(.prose a, p > a, li > a):not([class*="bg-"], footer *, [data-bandeau] *, [class*="bg-navy-8"] *, [class*="bg-navy-9"] *, [class*="bg-accent-8"] *, [class*="bg-accent-9"] *) { color: #002395; text-decoration: underline; text-decoration-color: #E1000F; text-decoration-thickness: 2px; text-underline-offset: 3px; }
 main .bg-accent-50 { background: #F0F2F9 !important; border-left: 6px solid #E1000F; }
 main table thead th { color: #002395 !important; border-bottom: 3px solid #E1000F !important; }
 main table tbody tr:first-child > * { border-top: 4px solid #FFFFFF !important; }
@@ -107,6 +116,4 @@ footer { background: #0B1442 !important; border-top: 6px solid #E1000F !importan
 footer, footer *:not(svg, svg *) { color: #E5E7EB !important; border-color: rgba(255,255,255,.18) !important; }
 footer [class*="bg-"]:not(footer) { background: transparent !important; }
 footer a { text-decoration-color: #E1000F !important; }
-/* bandeau collé à l'en-tête : plus de bande blanche entre la barre du site et le bandeau du titre */
-main > div.max-w-6xl > header:has(h1):first-child { clip-path: inset(-1rem -100vmax 0) !important; }
 /* === fin de la charte du pays === */

@@ -6,8 +6,8 @@ import { route } from '../../i18n/routes';
 const lang = 'fr';
 ---
 <PageLayout title={`Contact – ${SITE_NAMES[lang]}`} description="Écrire à l’éditeur de Prix PAC : signaler un barème périmé, un prix d’énergie faux, une question sur la méthode de calcul ou intégrer le simulateur de pompe à chaleur." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold md:text-4xl">Contact</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Contact</h1>
     <p>Une seule adresse, lue chaque semaine : <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. Il n’y a pas de ligne téléphonique et nous ne rappelons personne : ce site ne vend rien, ne transmet aucune demande à un installateur et ne fait aucun devis.</p>
     <h2>Signaler une erreur</h2>
     <p>Pour un barème (MaPrimeRénov’, plafonds de revenus, fiche CEE, Coup de pouce), joignez le texte ou la page officielle qui le contredit, avec sa date. Pour un prix de l’énergie, indiquez la source et la période. Pour un calcul, collez le lien de partage du simulateur : il reprend vos choix, rien d’autre. La procédure est décrite dans la <a href={route('editorial', lang)}>charte éditoriale</a>.</p>

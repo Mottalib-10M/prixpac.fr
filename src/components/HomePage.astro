@@ -37,10 +37,12 @@ const c100 = M.cee({ type: 'air_eau', logement: 'maison', surface: 100, zone: 'H
 const plf = route('maprimerenov-pompe-a-chaleur', lang);
 ---
 <PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={sources}>
+  <Fragment slot="bandeau">
   <header class="mb-3">
     <h1 style="hyphens: manual" class="text-[1.75rem] font-bold text-navy-900 max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
     <p class="mt-2 text-base text-navy-700 max-sm:text-[0.95rem] sm:text-lg">{x.intro}</p>
   </header>
+  </Fragment>
   <div data-outil><PacTool client:load lang={lang} id="accueil" methodHref={route('method', lang)} /></div>
   <aside class="mt-4 rounded-lg border-l-4 border-amber-500 bg-amber-50 px-4 py-3 text-sm text-navy-800">
     <strong>{fr ? 'À venir, non voté :' : 'Coming, not yet voted:'}</strong> {fr

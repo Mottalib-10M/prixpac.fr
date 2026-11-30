@@ -5,8 +5,8 @@ import { route } from '../../i18n/routes';
 const lang = 'fr';
 ---
 <PageLayout title={`Charte éditoriale – ${SITE_NAMES[lang]}`} description="D’où viennent les barèmes, les prix de l’énergie et les données climatiques publiés ici, qui en répond, à quel rythme ils sont relus et ce qui se passe quand l’un d’eux est faux." lang={lang} noindex={true} breadcrumbs={[{ label: 'Charte éditoriale' }]} showAuthor={false}>
+  <header slot="bandeau" class="mb-6"><h1 class="text-3xl font-bold md:text-4xl">Charte éditoriale et politique de correction</h1></header>
   <div class="prose prose-slate max-w-none">
-    <h1>Charte éditoriale et politique de correction</h1>
     <p>Un barème périmé fait signer un devis sur une aide qui n’existe plus ; une prime CEE gonflée fait croire à un reste à charge qui n’arrivera pas. Voici d’où viennent nos chiffres et ce que nous faisons quand l’un d’eux est faux.</p>
     <h2>Responsabilité</h2><p>{AUTHOR_NAME} répond de chaque barème appliqué, de chaque prix de l’énergie et de chaque calcul du simulateur. Un chiffre qui ne correspond pas à sa source se signale à <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
     <h2>Sources primaires uniquement</h2>

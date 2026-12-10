@@ -1,5 +1,4 @@
 /** Configuration centrale du site (générée par new-site.py). */
-import FICHIER from './pac/fichier.json';
 export const SITE_URL = "https://prixpac.fr";
 export const SITE_NAMES: Record<string, string> = {"fr": "Prix PAC", "en": "Prix PAC"};
 /** Une locale par langue (RECETTE §4) : les nombres anglais s'écrivent « €1,234 », jamais « 1 234 € ». */
@@ -11,8 +10,11 @@ export const CURRENCY = 'EUR';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-/** Date de la donnée la plus récente lue par scripts/update-data.mjs : c'est la date affichée sur chaque page. */
-export const LAST_UPDATED: string = FICHIER.fichier;
+/** Date du dernier vrai changement (MASTERFACTORY IV.8.2) : écrite par scripts/date-maj.mjs (prebuild, git)
+ *  et par scripts/update-data.mjs quand un prix change. Jamais saisie à la main. */
+export { date as LAST_UPDATED } from './date-maj.json';
+/** Mise en ligne du site : datePublished du balisage. */
+export const DATE_PUBLISHED = '2026-10-23';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"fr": "Éditeur d'un calculateur neutre du coût, des aides et de l'économie d'une pompe à chaleur, sans demande de devis", "en": "Publisher of a neutral calculator of the cost, grants and savings of a heat pump in France, with no quote request"};
 export const AUTHOR_DESC: Record<string, string> = {"fr": "Radif Partners calcule le besoin de chauffage de chaque département à partir des relevés quotidiens de Météo-France, applique le barème MaPrimeRénov' 2026, la fiche CEE BAR-TH-171 et le reste à charge minimal du décret, et affiche le prix, l'aide et l'économie d'une pompe à chaleur sans vous demander de coordonnées.", "en": "Radif Partners works out the heating need of every French département from Météo-France daily records, applies the 2026 MaPrimeRénov' scale, the BAR-TH-171 energy-savings certificate sheet and the legal minimum out-of-pocket share, and shows a heat pump's price, grant and savings without asking for your details."};

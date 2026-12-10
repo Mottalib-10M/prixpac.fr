@@ -3,7 +3,7 @@ name: Prix de l'énergie et des CEE, mise à jour quotidienne et déploiement
 # Chaque matin : relevé des prix publics (scripts/update-data.mjs) — prix moyens CEE du registre Emmy,
 # tarif réglementé Base 9 kVA (CRE, data.gouv.fr), prix du gaz des ménages (Eurostat nrg_pc_202),
 # fioul de chauffage (Weekly Oil Bulletin de la Commission européenne) —, tests, build, publication
-# GitHub Pages ; params-2026.json et la date du relevé sont recommités s'ils ont changé.
+# GitHub Pages ; params-2026.json et la date du dernier changement (src/data/date-maj.json) sont recommités s'ils ont changé.
 # Une source qui échoue garde sa valeur de la veille ; un test raté bloque la publication.
 # Aucune clé d'API : données publiques.
 on:
@@ -38,6 +38,9 @@ jobs:
       - name: Relevé des prix (Emmy, CRE, Eurostat, Weekly Oil Bulletin)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         continue-on-error: true
+        # www.emmy.fr n'envoie pas son certificat intermédiaire : sans lui, Node et curl refusent sur Ubuntu.
+        env:
+          NODE_EXTRA_CA_CERTS: scripts/certs/digicert-g2-tls-rsa-sha256-2020-ca1.pem
         run: node scripts/update-data.mjs
       - name: Tests du moteur et des pages
         run: npx vitest run
@@ -48,7 +51,7 @@ jobs:
         run: |
           git config user.name "releve-prix-pac"
           git config user.email "releve-prix-pac@users.noreply.github.com"
-          git add src/data/params-2026.json src/data/pac/fichier.json
+          git add src/data/params-2026.json src/data/date-maj.json
           if ! git diff --cached --quiet; then
             git commit -m "Prix de l'énergie et des CEE : relevé du $(date -u +%F)" && git push || echo "push refusé, relevé gardé pour le prochain passage"
           fi

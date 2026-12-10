@@ -5,7 +5,8 @@
  *   - électricité : tarif réglementé option Base 9 kVA, CSV open data de la CRE (data.gouv.fr) ;
  *   - gaz : prix moyen des ménages français, Eurostat nrg_pc_202 (tranche 20-199 GJ, toutes taxes) ;
  *   - fioul : prix du fioul de chauffage en France, Weekly Oil Bulletin (« Prices with taxes »).
- * Puis la date du relevé dans src/data/pac/fichier.json (affichée « données relues le … »).
+ * Si un prix a changé, la date du jour dans src/data/date-maj.json (date « mis à jour le » des pages, IV.8.2) ;
+ * rien n'est écrit quand rien n'a changé, pour que la date ne soit jamais avancée sans changement.
  *
  * Chaque source est contrôlée (plage plausible, date) ; une source qui échoue garde sa valeur de la
  * veille et le script le dit. Aucune clé d'API. Lecture du xlsx du WOB avec `unzip` (présent sur les
@@ -23,13 +24,14 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PARAMS = join(ROOT, 'src/data/params-2026.json');
-const FICHIER = join(ROOT, 'src/data/pac/fichier.json');
+const DATE_MAJ = join(ROOT, 'src/data/date-maj.json');
 const args = process.argv.slice(2);
 const DRY = args.includes('--dry');
 const opt = (k) => (args.includes(k) ? args[args.indexOf(k) + 1] : undefined);
 const UA = { 'User-Agent': 'Mozilla/5.0 (update-data pompe-a-chaleur)' };
 
-/** fetch, puis curl en secours : le serveur d'Emmy n'envoie pas son certificat intermédiaire, que Node refuse. */
+/** fetch, puis curl en secours. Le serveur d'Emmy n'envoie pas son certificat intermédiaire : la tâche le fournit à
+ *  Node par NODE_EXTRA_CA_CERTS=scripts/certs/digicert-g2-tls-rsa-sha256-2020-ca1.pem (curl ne suffit que sur Mac). */
 const get = async (url, type = 'text') => {
   let buf;
   try {
@@ -154,9 +156,9 @@ for (const l of log) console.log('✓', l);
 for (const e of erreurs) console.warn('✗', e);
 const jour = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris' }).format(new Date());
 if (DRY) { console.log(JSON.stringify(P) === avant ? 'aucun changement' : 'changements détectés (non écrits : --dry)'); process.exit(0); }
-if (log.length) {
+if (JSON.stringify(P) !== avant) {
   writeFileSync(PARAMS, JSON.stringify(P, null, 2) + '\n');
-  writeFileSync(FICHIER, JSON.stringify({ fichier: jour }) + '\n');
-  console.log(JSON.stringify(P) === avant ? `aucun prix changé ; relevé daté du ${jour}` : `params-2026.json réécrit ; relevé daté du ${jour}`);
-}
+  writeFileSync(DATE_MAJ, JSON.stringify({ date: jour }) + '\n');
+  console.log(`params-2026.json réécrit ; date de mise à jour : ${jour}`);
+} else console.log('aucun prix changé ; rien n\'est écrit');
 process.exit(log.length ? 0 : 1);

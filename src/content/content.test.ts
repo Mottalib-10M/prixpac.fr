@@ -65,3 +65,17 @@ describe('registre', () => {
     }
   });
 });
+
+/* Fraîcheur des données relevées (MASTERFACTORY IV.8.8) : une source en panne garde sa valeur de la veille
+ * sans faire échouer la tâche ; ce test rend la panne visible en bloquant la publication. */
+describe('fraîcheur des prix relevés', () => {
+  const P = helpers('fr').P;
+  const auj = new Date();
+  it('prix CEE Emmy : pas plus de 2 mois avant le mois courant (publié le 1er pour le mois précédent)', () => {
+    const [a, m] = P.cee.prix_mwh.mois.split('-').map(Number);
+    expect(auj.getUTCFullYear() * 12 + auj.getUTCMonth() + 1 - (a * 12 + m), `mois Emmy ${P.cee.prix_mwh.mois}`).toBeLessThanOrEqual(2);
+  });
+  it('fioul (Weekly Oil Bulletin) : pas plus de 21 jours', () => {
+    expect((auj.getTime() - Date.parse(P.energie.fioul.date)) / 86400000, `fioul au ${P.energie.fioul.date}`).toBeLessThanOrEqual(21);
+  });
+});

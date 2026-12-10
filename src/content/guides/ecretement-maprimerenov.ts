@@ -67,7 +67,7 @@ ${plafondsAides(h)}
 <h2>Les autres aides comptent aussi</h2>
 <p>Les aides des collectivités (région, département, commune) entrent dans le plafond. Si vous en recevez une, ajoutez-la dans votre calcul : elle peut réduire MaPrimeRénov’ du même montant. L’éco-prêt à taux zéro, qui est un prêt et non une subvention, n’entre pas dans le plafond.</p>
 <h2>Et en 2027 ?</h2>
-<p>Le ${h.src('plf2027', 'projet de loi de finances pour 2027')}, non voté au ${h.date(h.today)}, prévoit que les pompes à chaleur soient « uniquement financées par les certificats d’économie d’énergie ». S’il est adopté en l’état, la question de l’écrêtement d’une PAC par geste disparaîtrait avec MaPrimeRénov’ elle-même. C’est à venir : rien n’est décidé.</p>`,
+<p>Le ${h.src('plf2027', 'projet de loi de finances pour 2027')}, non adopté au ${h.date(h.P.plf2027.relu_le)} (rejeté par l’Assemblée nationale, adopté par le Sénat, nouvelle lecture en cours), prévoit que les pompes à chaleur soient « uniquement financées par les certificats d’économie d’énergie ». S’il est adopté en l’état, la question de l’écrêtement d’une PAC par geste disparaîtrait avec MaPrimeRénov’ elle-même. C’est à venir : rien n’est décidé.</p>`,
   },
   en: {
     slug: 'maprimerenov-grant-cap',
@@ -100,6 +100,6 @@ ${plafondsAides(h)}
 <h2>Other grants count too</h2>
 <p>Grants from local authorities (region, département, town) count towards the ceiling. If you receive one, add it to your sums: it can reduce MaPrimeRénov’ by the same amount. The zero-rate eco-loan, being a loan and not a grant, does not count.</p>
 <h2>And in 2027?</h2>
-<p>The ${h.src('plf2027', '2027 draft budget')}, not voted as of ${h.date(h.today)}, provides that heat pumps be “funded solely by energy saving certificates”. If adopted as it stands, the question of capping per-item heat pump grants would vanish along with MaPrimeRénov’ itself. This is still to come: nothing is decided.</p>`,
+<p>The ${h.src('plf2027', '2027 draft budget')}, not adopted as of ${h.date(h.P.plf2027.relu_le)} (rejected by the National Assembly, passed by the Senate, new reading under way), provides that heat pumps be “funded solely by energy saving certificates”. If adopted as it stands, the question of capping per-item heat pump grants would vanish along with MaPrimeRénov’ itself. This is still to come: nothing is decided.</p>`,
   },
 });

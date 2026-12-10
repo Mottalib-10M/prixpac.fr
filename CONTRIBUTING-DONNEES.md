@@ -30,16 +30,19 @@ node scripts/update-data.mjs --wob f.xlsx    # rejoue un classeur WOB local
 
 - Chaque valeur est contrôlée (plage plausible) ; une source en panne garde la valeur de la veille et le
   script l'écrit en clair (`✗ …`). Il sort en erreur seulement si les quatre sources échouent.
-- Le serveur d'Emmy n'envoie pas son certificat intermédiaire : le script retombe sur `curl` quand `fetch`
-  refuse la connexion.
-- Il écrit aussi `src/data/pac/fichier.json` (date du relevé, affichée « données relues le … »).
+- Le serveur d'Emmy n'envoie pas son certificat intermédiaire : la tâche le fournit à Node par
+  `NODE_EXTRA_CA_CERTS=scripts/certs/digicert-g2-tls-rsa-sha256-2020-ca1.pem` (le secours `curl` ne marche que sur Mac).
+- Si un prix a changé, il écrit aussi `src/data/date-maj.json` (date du jour, affichée « mis à jour le … ») ;
+  sinon il n'écrit rien. En local, `scripts/date-maj.mjs` (prebuild) tire cette date du dernier commit de `src/`.
+- Un test (`src/content/content.test.ts`) bloque la publication si le prix Emmy date de plus de 2 mois ou le
+  fioul de plus de 21 jours : une source en panne se voit.
 - Les dates affichées dans les textes (mois du prix CEE, date du tarif, semestre du gaz) suivent le fichier
   via `h.moisCee`, `h.dateElec`, `h.periodeGaz` : rien à réécrire dans les pages.
 
 ## Mise à jour automatique
 
 `.github/workflows/deploy.yml` : chaque jour à 05:40 UTC, relevé, `vitest`, build, recommit de
-`params-2026.json` et `fichier.json`, publication GitHub Pages, ping IndexNow. Un test raté bloque la
+`params-2026.json` et `date-maj.json`, publication GitHub Pages, ping IndexNow. Un test raté bloque la
 publication.
 
 ## Hypothèses (affichées comme telles sur le site)

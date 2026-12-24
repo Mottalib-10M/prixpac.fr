@@ -47,7 +47,7 @@ ${gain(h)}
 <h2>Fioul : la dépose de la cuve est aidée à part</h2>
 <p>Remplacer une chaudière au fioul impose de neutraliser ou d’enlever la cuve. MaPrimeRénov’ prévoit un forfait pour la dépose de cuve à fioul : ${h.eur(h.P.maprimerenov.forfaits.depose_cuve_fioul.bleu)} pour un ménage bleu, ${h.eur(h.P.maprimerenov.forfaits.depose_cuve_fioul.jaune)} pour un jaune, ${h.eur(h.P.maprimerenov.forfaits.depose_cuve_fioul.violet)} pour un violet, sur une dépense de ${h.eur(h.P.maprimerenov.forfaits.depose_cuve_fioul.plafond_depense)} au plus. Le reste du raisonnement est sur la page ${h.a('remplacer-chaudiere-fioul', 'remplacer une chaudière fioul')}.</p>
 <h2>Après 2026</h2>
-<p>Le coefficient de cinq est fixé jusqu’au 31 décembre 2030. Le projet de loi de finances pour 2027, non voté, prévoit de financer les pompes à chaleur uniquement par les certificats d’économies d’énergie : si c’est adopté, le Coup de pouce deviendrait l’aide principale. Rien n’est décidé à ce jour.</p>`,
+<p>Le coefficient de cinq est fixé jusqu’au 31 décembre 2030. Le budget 2027, adopté le 18 décembre 2026 et pas encore promulgué, prévoit de financer les pompes à chaleur uniquement par les certificats d’économies d’énergie : si c’est appliqué, le Coup de pouce deviendrait l’aide principale. La règle de 2027 n’est pas publiée au 24 décembre 2026.</p>`,
   },
   en: {
     slug: 'coup-de-pouce-heating-bonus',
@@ -74,6 +74,6 @@ ${gain(h)}
 <h2>Oil: removing the tank is funded separately</h2>
 <p>Replacing an oil boiler means neutralising or removing the tank. MaPrimeRénov’ has a flat rate for oil tank removal: ${h.eur(h.P.maprimerenov.forfaits.depose_cuve_fioul.bleu)} for a blue household, ${h.eur(h.P.maprimerenov.forfaits.depose_cuve_fioul.jaune)} for yellow, ${h.eur(h.P.maprimerenov.forfaits.depose_cuve_fioul.violet)} for purple, on an expense of at most ${h.eur(h.P.maprimerenov.forfaits.depose_cuve_fioul.plafond_depense)}. The rest of the reasoning is on the ${h.a('remplacer-chaudiere-fioul', 'replacing an oil boiler')} page.</p>
 <h2>After 2026</h2>
-<p>The factor of five is set until 31 December 2030. The 2027 draft budget, not yet voted, plans to fund heat pumps solely through energy saving certificates: if adopted, the Coup de pouce would become the main grant. Nothing has been decided so far.</p>`,
+<p>The factor of five is set until 31 December 2030. The 2027 budget, adopted on 18 December 2026 and not yet promulgated, plans to fund heat pumps solely through energy saving certificates: if applied, the Coup de pouce would become the main grant. The 2027 rule is not published as of 24 December 2026.</p>`,
   },
 });

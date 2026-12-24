@@ -34,7 +34,7 @@ export default defineGuide({
 ${tableCouleur(h, RFR)}
 <p>Le tableau montre l’effet du plafond de ${h.pct(1 - h.P.ecretement.reste_a_charge_min.violet, 0)} : quel que soit le devis, le ménage paie au moins ${h.pct(h.P.ecretement.reste_a_charge_min.violet, 0)} de la dépense éligible, plus tout ce qui dépasse le plafond de dépense. La formule complète est sur la page ${h.a('ecretement-maprimerenov', 'écrêtement')}.</p>
 <h2>Le projet 2027</h2>
-<p>Le projet de loi de finances pour 2027, non voté, prévoit que les pompes à chaleur soient financées uniquement par les CEE. Pour un ménage violet dont MaPrimeRénov’ est déjà largement écrêtée, l’écart serait faible ; pour un ménage bleu, il serait plus net. C’est à venir et peut changer pendant le débat parlementaire.</p>
+<p>Le budget 2027, adopté le 18 décembre 2026 et pas encore promulgué, prévoit que les pompes à chaleur soient financées uniquement par les CEE. Pour un ménage violet dont MaPrimeRénov’ est déjà largement écrêtée, l’écart serait faible ; pour un ménage bleu, il serait plus net. C’est à venir : la règle des dossiers de 2027 n’est pas publiée au 24 décembre 2026.</p>
 <h2>Les autres leviers</h2>
 <p>La TVA à ${h.pct(h.P.tva.pac, 1)} sur la PAC et sa pose dans un logement de plus de deux ans, et l’${h.a('eco-ptz-pompe-a-chaleur', 'éco-prêt à taux zéro')} pour étaler le reste à charge sans intérêts.</p>`,
   },
@@ -60,7 +60,7 @@ ${tableCouleur(h, RFR)}
 ${tableCouleur(h, RFR)}
 <p>The table shows the effect of the ${h.pct(1 - h.P.ecretement.reste_a_charge_min.violet, 0)} ceiling: whatever the quote, the household pays at least ${h.pct(h.P.ecretement.reste_a_charge_min.violet, 0)} of the eligible expense, plus everything above the expense ceiling. The full formula is on the ${h.a('ecretement-maprimerenov', 'grant cap')} page.</p>
 <h2>The 2027 plan</h2>
-<p>The 2027 draft budget, not yet voted, plans for heat pumps to be funded solely through CEE. For a purple household whose MaPrimeRénov’ is already largely cut, the difference would be small; for a blue household it would be sharper. This is still to come and may change during the parliamentary debate.</p>
+<p>The 2027 budget, adopted on 18 December 2026 and not yet promulgated, plans for heat pumps to be funded solely through CEE. For a purple household whose MaPrimeRénov’ is already largely cut, the difference would be small; for a blue household it would be sharper. This is still to come: the rule for 2027 applications is not published as of 24 December 2026.</p>
 <h2>Other levers</h2>
 <p>${h.pct(h.P.tva.pac, 1)} VAT on the heat pump and its fitting in a home over two years old, and the ${h.a('eco-ptz-pompe-a-chaleur', 'zero-rate eco-loan')} to spread the out-of-pocket cost without interest.</p>`,
   },

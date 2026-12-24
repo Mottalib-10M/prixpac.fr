@@ -45,9 +45,9 @@ const plf = route('maprimerenov-pompe-a-chaleur', lang);
   </Fragment>
   <div data-outil><PacTool client:load lang={lang} id="accueil" methodHref={route('method', lang)} /></div>
   <aside class="mt-4 rounded-lg border-l-4 border-amber-500 bg-amber-50 px-4 py-3 text-sm text-navy-800">
-    <strong>{fr ? 'À venir, non voté :' : 'Coming, not yet voted:'}</strong> {fr
-      ? <>le projet de budget 2027 prévoit que les pompes à chaleur soient « uniquement financées par les certificats d’économie d’énergie », donc sans MaPrimeRénov’. Le barème 2026 ci-dessus reste celui qui s’applique aux dossiers déposés en 2026. <a class="underline" href={plf}>Ce que cela changerait</a>.</>
-      : <>the 2027 draft budget plans for heat pumps to be “funded only by energy-savings certificates”, i.e. without MaPrimeRénov’. The 2026 scale above is the one that applies to applications filed in 2026. <a class="underline" href={plf}>What it would change</a>.</>}
+    <strong>{fr ? 'Budget 2027 voté, pas encore en vigueur :' : '2027 budget voted, not yet in force:'}</strong> {fr
+      ? <>son annexe prévoit que les pompes à chaleur soient « uniquement financées par les certificats d’économie d’énergie », donc sans MaPrimeRénov’. La loi, adoptée le 18 décembre 2026, n’est pas promulguée au 24 décembre 2026 et la règle des dossiers de 2027 n’est pas publiée. Le barème 2026 ci-dessus reste celui qui s’applique aux dossiers déposés en 2026. <a class="underline" href={plf}>Ce que cela changerait</a>.</>
+      : <>its annex plans for heat pumps to be “funded only by energy-savings certificates”, i.e. without MaPrimeRénov’. The law, adopted on 18 December 2026, is not promulgated as of 24 December 2026 and the rule for 2027 applications is not published. The 2026 scale above is the one that applies to applications filed in 2026. <a class="underline" href={plf}>What it would change</a>.</>}
   </aside>
   <div class="mt-6 grid gap-3 sm:grid-cols-3">
     <div class="rounded-lg border border-navy-200 p-4"><p class="text-sm text-navy-600">{fr ? 'Climat le plus doux' : 'Mildest climate'}</p><p class="tabular-nums text-2xl font-bold text-navy-900">{formatNumber(M.parDju()[0].dju, 0, lang)} DJU</p><p class="text-sm text-navy-700">{M.parDju()[0].nom} ({M.parDju()[0].station})</p></div>

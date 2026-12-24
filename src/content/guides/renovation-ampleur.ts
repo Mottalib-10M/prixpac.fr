@@ -68,8 +68,8 @@ ${compare(h)}
 <h2>Le plafond selon le gain de classes</h2>
 ${budgets(h)}
 <p>Au-delà de ${h.eur(h.P.maprimerenov.ampleur.plafond_2_classes)} de travaux pour deux classes, ou ${h.eur(h.P.maprimerenov.ampleur.plafond_3_classes)} pour trois, chaque euro de plus est à votre charge. Viser une classe de plus peut donc relever l’aide, si l’audit montre que c’est possible. Demandez à l’accompagnateur deux scénarios chiffrés, deux classes et trois, avec leur coût et leur aide, avant de choisir.</p>
-<h2>Le projet de loi de finances 2027</h2>
-<p>Le projet pour 2027, non voté, prévoit de financer les pompes à chaleur par les seuls CEE ; il ne dit pas encore clairement comment la PAC serait traitée dans une rénovation d’ampleur. C’est à suivre : la page sera mise à jour après le vote.</p>`,
+<h2>Le budget 2027</h2>
+<p>Le budget 2027, adopté le 18 décembre 2026 et pas encore promulgué, prévoit de financer les pompes à chaleur par les seuls CEE ; il ne dit pas clairement comment la PAC serait traitée dans une rénovation d’ampleur. C’est à suivre : la page sera mise à jour à la publication des textes.</p>`,
   },
   en: {
     slug: 'whole-home-renovation-grant',
@@ -101,7 +101,7 @@ ${compare(h)}
 ${budgets(h)}
 <p>Above ${h.eur(h.P.maprimerenov.ampleur.plafond_2_classes)} of work for two classes, or ${h.eur(h.P.maprimerenov.ampleur.plafond_3_classes)} for three, every extra euro is yours to pay. Aiming for one more class can therefore raise the grant, if the audit shows it can be done. The rate applied depends on the colour: ${h.pct(h.P.maprimerenov.ampleur.taux_ht.bleu, 0)} of the cost excluding VAT for blue, ${h.pct(h.P.maprimerenov.ampleur.taux_ht.jaune, 0)} for yellow, ${h.pct(h.P.maprimerenov.ampleur.taux_ht.violet, 0)} for purple and ${h.pct(h.P.maprimerenov.ampleur.taux_ht.rose, 0)} for pink, so the same budget produces very different grants from one household to the next.</p>
 <p>The table stops before the cap and leaves out the adviser’s fee, which is funded separately. To see the effect of the cap, which limits all grants together to a share of the cost including VAT, use the calculator above with your own budget and colour: it applies the 2026 scale, then the cap, and shows the amount actually paid. For a project that combines insulation and a heat pump, ask the adviser for two scenarios, two classes and three, with their cost and their grant, before choosing.</p>
-<h2>The 2027 draft budget</h2>
-<p>The 2027 draft, not yet voted, plans to fund heat pumps through CEE alone; it does not yet say clearly how a heat pump within a whole-home renovation would be treated. This is one to watch: the page will be updated after the vote.</p>`,
+<h2>The 2027 budget</h2>
+<p>The 2027 budget, finally adopted on 18 December 2026 and not yet promulgated, plans to fund heat pumps through CEE alone; it does not yet say clearly how a heat pump within a whole-home renovation would be treated. This is one to watch: the page will be updated when the texts are published.</p>`,
   },
 });
